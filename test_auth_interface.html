@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Flow Test Interface</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-section {
+            padding: 20px;
+        }
+        .test-button {
+            margin: 5px;
+            min-width: 200px;
+        }
+        .result-area {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status-success {
+            color: #28a745;
+        }
+        .status-error {
+            color: #dc3545;
+        }
+        .status-info {
+            color: #17a2b8;
+        }
+        .credentials-card {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-card">
+            <div class="test-header">
+                <h1><i class="fas fa-vial me-2"></i>7-Eleven ETTS - Authentication Flow Tester</h1>
+                <p>Comprehensive testing interface for login, signup, and dashboard redirection</p>
+            </div>
+        </div>
+
+        <!-- Test Credentials -->
+        <div class="test-card">
+            <div class="test-section">
+                <h3><i class="fas fa-key me-2"></i>Test Credentials</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="credentials-card">
+                            <h5><i class="fas fa-user-tie me-2"></i>Manager Account</h5>
+                            <p><strong>Email:</strong> admin@7eleven.com</p>
+                            <p><strong>Password:</strong> password</p>
+                            <p><strong>Expected Dashboard:</strong> Manager Dashboard</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="credentials-card">
+                            <h5><i class="fas fa-user me-2"></i>Employee Account</h5>
+                            <p><strong>Email:</strong> john.doe@7eleven.com</p>
+                            <p><strong>Password:</strong> password</p>
+                            <p><strong>Expected Dashboard:</strong> Employee Dashboard</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Action Tests -->
+        <div class="test-card">
+            <div class="test-section">
+                <h3><i class="fas fa-bolt me-2"></i>Quick Action Tests</h3>
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <button class="btn btn-primary test-button" onclick="testLogin('manager')">
+                            <i class="fas fa-sign-in-alt me-2"></i>Test Manager Login
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-success test-button" onclick="testLogin('employee')">
+                            <i class="fas fa-sign-in-alt me-2"></i>Test Employee Login
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-info test-button" onclick="testSignup()">
+                            <i class="fas fa-user-plus me-2"></i>Test Signup
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-warning test-button" onclick="testLogout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Test Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="row text-center mt-3">
+                    <div class="col-md-4">
+                        <button class="btn btn-danger test-button" onclick="testInvalidLogin()">
+                            <i class="fas fa-times me-2"></i>Test Invalid Login
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-secondary test-button" onclick="checkCurrentSession()">
+                            <i class="fas fa-info-circle me-2"></i>Check Session
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-dark test-button" onclick="runAllTests()">
+                            <i class="fas fa-play me-2"></i>Run All Tests
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Test Forms -->
+        <div class="test-card">
+            <div class="test-section">
+                <h3><i class="fas fa-edit me-2"></i>Manual Test Forms</h3>
+                <div class="row">
+                    <!-- Login Form -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-sign-in-alt me-2"></i>Test Login</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="loginTestForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="loginEmail" value="admin@7eleven.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="loginPassword" value="password">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Test Login
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-user-plus me-2"></i>Test Signup</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="signupTestForm">
+                                    <div class="mb-2">
+                                        <input type="text" class="form-control" id="firstName" placeholder="First Name" value="Test">
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" value="User">
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="email" class="form-control" id="signupEmail" placeholder="Email" value="">
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="password" class="form-control" id="signupPassword" placeholder="Password" value="testpass123">
+                                    </div>
+                                    <div class="mb-2">
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" value="testpass123">
+                                    </div>
+                                    <div class="mb-3">
+                                        <select class="form-control" id="department">
+                                            <option value="Sales">Sales</option>
+                                            <option value="Management">Management</option>
+                                            <option value="Maintenance">Maintenance</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="fas fa-user-plus me-2"></i>Test Signup
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div class="test-card">
+            <div class="test-section">
+                <h3><i class="fas fa-chart-line me-2"></i>Test Results</h3>
+                <div class="result-area" id="testResults">
+                    <p class="status-info"><i class="fas fa-info-circle me-2"></i>Click any test button above to start testing...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="test-card">
+            <div class="test-section">
+                <h3><i class="fas fa-link me-2"></i>Quick Navigation</h3>
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <a href="auth/login.php" class="btn btn-outline-primary test-button" target="_blank">
+                            <i class="fas fa-external-link-alt me-2"></i>Login Page
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="auth/signup.php" class="btn btn-outline-success test-button" target="_blank">
+                            <i class="fas fa-external-link-alt me-2"></i>Signup Page
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="manager/dashboard.php" class="btn btn-outline-info test-button" target="_blank">
+                            <i class="fas fa-external-link-alt me-2"></i>Manager Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="employee/dashboard.php" class="btn btn-outline-warning test-button" target="_blank">
+                            <i class="fas fa-external-link-alt me-2"></i>Employee Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let testCount = 0;
+        
+        function log(message, type = 'info') {
+            testCount++;
+            const resultsDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'info-circle';
+            
+            resultsDiv.innerHTML += `
+                <div class="status-${type}">
+                    <strong>[${testCount}] ${timestamp}</strong> - <i class="fas fa-${icon} me-1"></i>${message}
+                </div>
+            `;
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+        }
+
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = '';
+            testCount = 0;
+        }
+
+        // Generate unique email for testing
+        function generateTestEmail() {
+            const timestamp = Date.now();
+            return `test.user.${timestamp}@7eleven.com`;
+        }
+
+        // Test login functionality
+        async function testLogin(userType) {
+            log(`Starting ${userType} login test...`);
+            
+            const credentials = {
+                manager: { email: 'admin@7eleven.com', password: 'password' },
+                employee: { email: 'john.doe@7eleven.com', password: 'password' }
+            };
+            
+            if (!credentials[userType]) {
+                log(`Invalid user type: ${userType}`, 'error');
+                return;
+            }
+            
+            try {
+                const formData = new FormData();
+                formData.append('login', '1');
+                formData.append('email', credentials[userType].email);
+                formData.append('password', credentials[userType].password);
+                
+                const response = await fetch('auth/login.php', {
+                    method: 'POST',
+                    body: formData,
+                    redirect: 'manual'
+                });
+                
+                log(`Login response status: ${response.status}`);
+                
+                if (response.status === 0 || response.status === 302) {
+                    log(`✅ ${userType} login appears successful (redirect detected)`, 'success');
+                    const location = response.headers.get('location');
+                    if (location) {
+                        log(`Redirect location: ${location}`, 'info');
+                    }
+                } else {
+                    const text = await response.text();
+                    if (text.includes('Invalid email or password')) {
+                        log(`❌ ${userType} login failed - Invalid credentials`, 'error');
+                    } else if (text.includes('Dashboard')) {
+                        log(`✅ ${userType} login successful - Dashboard loaded`, 'success');
+                    } else {
+                        log(`⚠️ Unexpected response for ${userType} login`, 'error');
+                    }
+                }
+            } catch (error) {
+                log(`❌ ${userType} login test error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test signup functionality
+        async function testSignup() {
+            log('Starting signup test...');
+            
+            const email = generateTestEmail();
+            document.getElementById('signupEmail').value = email;
+            
+            try {
+                const formData = new FormData();
+                formData.append('signup', '1');
+                formData.append('first_name', 'Test');
+                formData.append('last_name', 'User');
+                formData.append('email', email);
+                formData.append('password', 'testpass123');
+                formData.append('confirm_password', 'testpass123');
+                formData.append('department', 'Sales');
+                
+                const response = await fetch('auth/signup.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                log(`Signup response status: ${response.status}`);
+                
+                const text = await response.text();
+                if (text.includes('Account created successfully')) {
+                    log('✅ Signup successful', 'success');
+                    log(`Test account created: ${email}`, 'info');
+                } else if (text.includes('Email address already exists')) {
+                    log('⚠️ Email already exists (expected for repeated tests)', 'info');
+                } else if (text.includes('Please fill in all fields')) {
+                    log('❌ Signup failed - Missing fields', 'error');
+                } else {
+                    log('⚠️ Unexpected signup response', 'error');
+                }
+            } catch (error) {
+                log(`❌ Signup test error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test invalid login
+        async function testInvalidLogin() {
+            log('Starting invalid login test...');
+            
+            try {
+                const formData = new FormData();
+                formData.append('login', '1');
+                formData.append('email', 'invalid@test.com');
+                formData.append('password', 'wrongpassword');
+                
+                const response = await fetch('auth/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const text = await response.text();
+                if (text.includes('Invalid email or password')) {
+                    log('✅ Invalid login correctly rejected', 'success');
+                } else {
+                    log('❌ Invalid login was not properly rejected', 'error');
+                }
+            } catch (error) {
+                log(`❌ Invalid login test error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test logout
+        async function testLogout() {
+            log('Starting logout test...');
+            
+            try {
+                const response = await fetch('auth/logout.php', {
+                    method: 'GET',
+                    redirect: 'manual'
+                });
+                
+                if (response.status === 0 || response.status === 302) {
+                    log('✅ Logout appears successful (redirect detected)', 'success');
+                } else {
+                    log('⚠️ Logout response unclear', 'info');
+                }
+            } catch (error) {
+                log(`❌ Logout test error: ${error.message}`, 'error');
+            }
+        }
+
+        // Check current session
+        async function checkCurrentSession() {
+            log('Checking current session status...');
+            
+            try {
+                const response = await fetch('test_session_check.php');
+                const text = await response.text();
+                log(`Session check: ${text}`, 'info');
+            } catch (error) {
+                log('❌ Session check failed - endpoint may not exist', 'error');
+            }
+        }
+
+        // Run all tests
+        async function runAllTests() {
+            clearResults();
+            log('🚀 Starting comprehensive authentication test suite...', 'info');
+            
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testInvalidLogin();
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testSignup();
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testLogin('employee');
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testLogout();
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testLogin('manager');
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await checkCurrentSession();
+            
+            log('🎉 All tests completed!', 'success');
+        }
+
+        // Form handlers
+        document.getElementById('loginTestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            log(`Testing login with email: ${email}`);
+            
+            try {
+                const formData = new FormData();
+                formData.append('login', '1');
+                formData.append('email', email);
+                formData.append('password', password);
+                
+                const response = await fetch('auth/login.php', {
+                    method: 'POST',
+                    body: formData,
+                    redirect: 'manual'
+                });
+                
+                if (response.status === 0 || response.status === 302) {
+                    log('✅ Login successful (redirect detected)', 'success');
+                } else {
+                    const text = await response.text();
+                    if (text.includes('Invalid email or password')) {
+                        log('❌ Login failed - Invalid credentials', 'error');
+                    } else {
+                        log('⚠️ Unexpected login response', 'error');
+                    }
+                }
+            } catch (error) {
+                log(`❌ Login error: ${error.message}`, 'error');
+            }
+        });
+
+        document.getElementById('signupTestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('signup', '1');
+            formData.append('first_name', document.getElementById('firstName').value);
+            formData.append('last_name', document.getElementById('lastName').value);
+            formData.append('email', document.getElementById('signupEmail').value || generateTestEmail());
+            formData.append('password', document.getElementById('signupPassword').value);
+            formData.append('confirm_password', document.getElementById('confirmPassword').value);
+            formData.append('department', document.getElementById('department').value);
+            
+            log(`Testing signup...`);
+            
+            try {
+                const response = await fetch('auth/signup.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const text = await response.text();
+                if (text.includes('Account created successfully')) {
+                    log('✅ Signup successful', 'success');
+                } else if (text.includes('Email address already exists')) {
+                    log('⚠️ Email already exists', 'info');
+                } else {
+                    log('❌ Signup failed', 'error');
+                }
+            } catch (error) {
+                log(`❌ Signup error: ${error.message}`, 'error');
+            }
+        });
+
+        // Auto-generate test email on page load
+        document.getElementById('signupEmail').value = generateTestEmail();
+    </script>
+</body>
+</html>

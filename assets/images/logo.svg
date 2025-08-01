@@ -1,0 +1,36 @@
+<!-- 7-Eleven Circular Logo SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Define circular clip path -->
+  <defs>
+    <clipPath id="circleClip">
+      <circle cx="60" cy="60" r="55"/>
+    </clipPath>
+    
+    <!-- Pattern for 711.jpg image -->
+    <pattern id="logoImage" patternUnits="objectBoundingBox" width="1" height="1">
+      <image href="711.jpg" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
+    </pattern>
+  </defs>
+  
+  <!-- Circular background with 711.jpg image -->
+  <circle cx="60" cy="60" r="55" fill="url(#logoImage)" stroke="#FF6600" stroke-width="4"/>
+  
+  <!-- Optional: Semi-transparent overlay for better text readability -->
+  <circle cx="60" cy="60" r="55" fill="rgba(255, 102, 0, 0.2)" clip-path="url(#circleClip)"/>
+  
+  <!-- 7-ELEVEN text overlay -->
+  <g fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+    <!-- 7 -->
+    <text x="60" y="45" font-size="24" font-weight="900" text-shadow="2px 2px 4px rgba(0,0,0,0.5)">7</text>
+    
+    <!-- Hyphen -->
+    <rect x="52" y="50" width="16" height="3" fill="#FFFFFF"/>
+    
+    <!-- ELEVEN -->
+    <text x="60" y="70" font-size="12" font-weight="700" text-shadow="1px 1px 2px rgba(0,0,0,0.5)">ELEVEN</text>
+    <text x="60" y="85" font-size="10" font-weight="600" text-shadow="1px 1px 2px rgba(0,0,0,0.5)">STORE</text>
+  </g>
+  
+  <!-- Outer border circle -->
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#00A651" stroke-width="2"/>
+</svg>
